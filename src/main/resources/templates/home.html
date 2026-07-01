@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area riservata - Consuntiver2</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <main class="container">
+        <h1>Area riservata</h1>
+        <p>Ciao <strong th:text="${username}">utente</strong>, hai effettuato l'accesso.</p>
+
+        <p sec:authorize="hasRole('ADMIN')">
+            <a class="button" th:href="@{/admin}">Pannello di amministrazione</a>
+        </p>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="button">Esci</button>
+        </form>
+    </main>
+</body>
+</html>
